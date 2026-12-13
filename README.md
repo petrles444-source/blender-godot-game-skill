@@ -1,7 +1,7 @@
 # Blender + Godot Game Skill · RU / EN
 
 **9 агентских скиллов и 2 адаптивных шаблона для игрового пайплайна Blender → Godot.**
-Проверено на Blender 5.2 и Godot 4.7.2 в Windows (13.12.2026). Команды для macOS/Linux добавлены, но на macOS не прогонялись.
+Проверено на Blender 5.2 и Godot 4.7.2 в Windows (13.12.2026). Для macOS/Linux ниже — инструкции по настройке путей и запуску; это не готовая проверенная Mac-версия и на macOS не прогонялось.
 
 [English version →](README.en.md) · [Документация для агентов →](AGENTS.ru.md) · [Agent docs (EN) →](AGENTS.md)
 
@@ -58,7 +58,7 @@
 
 ## Быстрый старт
 
-Команды даны для Windows (PowerShell) и macOS (bash/zsh). Linux — как macOS, с путём к Blender/Godot вашей установки.
+Команды Windows (PowerShell) проверены на этой машине. Блоки macOS (bash/zsh) — инструкции по настройке путей и запуску, не проверенный Mac-релиз. Linux — как macOS, с путём к Blender/Godot вашей установки.
 
 ### 1. Скиллы в OpenCode
 

@@ -1,7 +1,7 @@
 # Blender + Godot Game Skill · EN / RU
 
 **9 agent skills and 2 adaptive templates for a Blender → Godot game pipeline.**
-Verified on Blender 5.2 and Godot 4.7.2 on Windows (2026-12-13). macOS/Linux commands are included but were not run on macOS.
+Verified on Blender 5.2 and Godot 4.7.2 on Windows (2026-12-13). macOS/Linux notes below are setup instructions (paths and launch), not a ready verified Mac build; not run on macOS.
 
 [Русская версия →](README.md) · [Agent docs (EN) →](AGENTS.md) · [Документация (RU) →](AGENTS.ru.md)
 
@@ -59,7 +59,7 @@ Templates:
 
 ## Quick start
 
-Commands are given for Windows (PowerShell) and macOS (bash/zsh). Linux is the same as macOS with your local Blender/Godot paths.
+Windows (PowerShell) commands were verified on this machine. macOS (bash/zsh) blocks are setup instructions for paths and launch, not a verified Mac release. Linux follows the macOS variant with your local Blender/Godot paths.
 
 ### 1. Skills in OpenCode
 

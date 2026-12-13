@@ -223,7 +223,7 @@ mapping tables, where shortening increases the risk of error (`godot-4-api-pitfa
 
 ## 5. Environment preconditions
 
-The skills target Windows (PowerShell 5.1/7) and macOS (bash/zsh). Linux is compatible with the same commands as macOS when Blender/Godot are installed. Verify before the first change. Numbers in this document were measured on Windows; on macOS/Linux the commands are the same but application paths differ.
+The skills were verified on Windows (PowerShell 5.1/7). macOS (bash/zsh) and Linux material in this repository is setup guidance (paths and launch), not a ready verified Mac build. Numbers in this document were measured on Windows.
 
 | Component | Requirement | Check |
 |---|---|---|
@@ -417,7 +417,7 @@ means paraphrase instead of a reference, a growing file count means duplicated a
 
 1. **Versions.** Verified on Blender 5.2 and Godot 4.7.2. Blender 4.x and Godot 3.x are
    unsupported: some operators and properties differ, some are absent.
-2. **Platform.** Commands are provided for Windows (PowerShell) and macOS (bash/zsh); Linux follows the macOS variant. Python/GDScript scripts are cross-platform, but Blender/Godot and temp paths depend on the OS. Measurements in this repository were taken on Windows.
+2. **Platform.** Working verification was done on Windows (PowerShell). macOS (bash/zsh) and Linux notes are setup instructions (Blender/Godot paths, temp dirs, shell). This is setup guidance, not confirmed Mac compatibility.
 3. **Content.** The repository contains no models, textures or sound and is not an art
    guide. Checks evaluate conformance to what is declared, not taste.
 4. **Engines beyond Godot.** The `references/` material for Unity, Unreal and Roblox
