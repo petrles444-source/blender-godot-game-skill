@@ -137,6 +137,14 @@ Expected: an `@@JSON@@` line with `"height_m": 1.8` and `"bottom_z": 0.0`.
 
 ---
 
+## Extension for acquiring 3D models
+
+For sourcing assets: [3D Model Downloader on the Chrome Web Store](https://chromewebstore.google.com/detail/dgbciehalonnnehdbodnhmhkpbmllghm?utm_source=item-share-cb).
+It helps save browser-accessible models from Tripo and Meshy AI pages; supported formats
+include GLB, FBX, OBJ, and STL.
+
+---
+
 ## Checks and distributable bundle
 
 GitHub Actions checks skill metadata and workflow YAML, local Markdown links, JSON data,

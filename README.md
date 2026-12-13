@@ -136,6 +136,14 @@ blender="/Applications/Blender.app/Contents/MacOS/Blender"
 
 ---
 
+## Расширение для получения моделей
+
+Для подготовки исходных ассетов: [3D Model Downloader в Chrome Web Store](https://chromewebstore.google.com/detail/dgbciehalonnnehdbodnhmhkpbmllghm?utm_source=item-share-cb).
+Помогает сохранять доступные браузеру модели со страниц Tripo и Meshy AI; поддерживает
+GLB, FBX, OBJ и STL.
+
+---
+
 ## Проверки и готовый архив
 
 GitHub Actions запускает быстрый аудит структуры, YAML-заголовков скиллов и workflow,
