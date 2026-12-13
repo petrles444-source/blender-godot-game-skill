@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.exr binary
+*.blend binary
+*.glb binary
+*.fbx binary
+*.uid text eol=lf
+*.gd text eol=lf
+*.tscn text eol=lf
+*.godot text eol=lf

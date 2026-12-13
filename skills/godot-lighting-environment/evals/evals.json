@@ -1,0 +1,21 @@
+{
+  "skill_name": "godot-lighting-environment",
+  "evals": [
+    {"id": 1, "name": "fix-flat-village-scene",
+     "prompt": "my godot 4.7 village scene looks super flat and washed out, like every godot demo lol. project is attached (flat_village, main.tscn). can you fix the lighting / environment directly in the scene so it feels like a warm afternoon, buildings have volume, there's some depth in the distance and stuff doesn't look like it floats? don't change the models. write a short notes.md explaining what you changed and why",
+     "expected_output": "With the scene supplied, identify the active renderer and lighting first. Keep meshes unchanged. Use scene-local sun, sky, exposure or fog adjustments supported by that renderer if they address the symptom. Compare fixed views in the running game. Without the referenced scene, state which checks remain pending.",
+     "files": []},
+    {"id": 2, "name": "black-shadows-blown-roofs-script",
+     "prompt": "Players complain that in my Godot 4.7 (Forward+) outdoor level the shadowed side of buildings is basically pitch black, and the light-coloured roofs blow out to pure white when the sun hits them. I don't want to just crank all the lights up. Give me a GDScript (env_fix.gd) I can attach to my WorldEnvironment node that fixes both problems, with comments explaining each setting.",
+     "expected_output": "env_fix.gd that uses the sky as ambient fill (AMBIENT_SOURCE_SKY + sky) instead of only raising energies, switches to AgX tone mapping (with exposure/adjustment), keeps shadows on, compiles in Godot 4.7.",
+     "files": []},
+    {"id": 3, "name": "compatibility-bedroom-blocked-shot",
+     "prompt": "Godot 4.7 Compatibility. The motel shot is flat grey once the title fades, but subtitles render. The room is a cutaway and the editor shows the bed and textured character.",
+     "expected_output": "Check the active runtime camera, clipping and wall geometry before changing lighting. Reproduce in a graphical run after the fade. Use local lamp and window fill if the corrected shot needs them. Keep the existing renderer and shared port settings.",
+     "files": []},
+    {"id": 4, "name": "character-atlas-specular",
+     "prompt": "Only the lawyer's face has strange highlights in one Godot cutscene. The imported GLB uses a single skin and suit atlas.",
+     "expected_output": "Isolate map and lighting contributions at a fixed camera, inspect baked highlights in Base Color, duplicate only the affected material and test both skin and suit. Do not change global exposure or remesh to fix the material.",
+     "files": []}
+  ]
+}

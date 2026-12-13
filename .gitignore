@@ -1,0 +1,30 @@
+# Godot import cache and editor state
+.godot/
+*.translation
+
+# Build output
+build/
+export/
+*.exe
+*.pck
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Backups made during edits
+*.bak-*
+*.bak
+
+# OS and editor noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

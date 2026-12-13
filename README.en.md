@@ -1,0 +1,120 @@
+# Blender + Godot Game Skill · EN / RU
+
+**9 agent skills and 2 adaptive templates for a Blender → Godot game pipeline.**
+Verified on Blender 5.2 and Godot 4.7.2 (2026-12-13).
+
+[Русская версия →](README.md) · [Agent docs (EN) →](AGENTS.md) · [Документация (RU) →](AGENTS.ru.md)
+
+Developed by:
+
+1. **Codex GPT-6.3 Astra High** — the strongest and smartest model at the time of
+   publication (the project's assessment; the skill architecture and verification
+   protocol were built on it).
+2. **OpenCode DeepSeek V4.1 Flash High** — the second model of the project:
+   templates, documentation, measurement runs and fixes based on results.
+
+---
+
+## Why this exists
+
+An asset transfer from Blender to Godot rarely breaks on the hard part. It breaks on the
+boring part: scale, pivot, foot contact, units, materials after export, lighting in a
+different renderer. Each such mistake costs an hour and is found by eye, not by a number.
+
+This repository covers three things:
+
+1. **Skills** — short instructions for an agent: what to measure before a change, how to
+   verify after it, how to roll back. Not "3D tips", but sequences with commands and limits.
+2. **Templates** — a working Blender scene and a Godot project that adapt by parameters
+   rather than by rewriting. Both are checked by a headless script.
+3. **Verification contract** — a result is proven only by a number, a frame or an exit
+   code. "Looks fine" is not a result here.
+
+What it does not provide: finished models, textures or sound; automatic store publishing;
+Blender 3.x or Godot 3.x support (see [limitations](AGENTS.md#11-limitations)).
+
+---
+
+## Contents
+
+| Skill | Task | Verification |
+|---|---|---|
+| `blender-core` | Scene, units, rig, bounds, safe bpy runs | bounds and bottom point as numbers |
+| `blender-export-pipelines` | GLB/FBX, Mixamo, material transfer, export | `export_ok` and `published` in JSON |
+| `blender-game-optimization` | Triangles, textures, LOD, UV and silhouette | triangle count and texture size |
+| `blender-pbr-materials` | PBR maps, highlights, alpha, baking | slots and maps after import |
+| `blender-plaginy` | Add-ons: operator availability, cleanup, UV | RNA check, not memory |
+| `character-motion-lab` | Retargeting, gestures, IK, foot contact, GLB | per-frame sole measurement |
+| `godot-4-api-pitfalls` | GDScript and Godot 4 errors after 3.x | `--check-only` and a rename table |
+| `godot-lighting-environment` | Exposure, shadows, night, fog, renderers | control frame under one light |
+| `godot-verify` | Scene in game: NPC, camera, cutscenes, import | evidence protocol, not a screenshot |
+
+Templates:
+
+- `templates/godot` — adaptive anchor-based HUD, 3D scene, headless `check.gd`.
+- `templates/blender` — `build_scene.py` (height, unit scale) and `measure.py`
+  (JSON: bounds, bottom point, triangles).
+
+---
+
+## Quick start
+
+### 1. Skills in OpenCode
+
+```powershell
+git clone https://github.com/petrles444-source/blender-godot-game-skill.git
+cd blender-godot-game-skill
+Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.config\opencode\skills\"
+```
+
+Restart OpenCode and check that the skills are visible:
+
+```powershell
+opencode api skill.list
+```
+
+### 2. Skills in Codex
+
+```powershell
+Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.codex\skills\"
+```
+
+### 3. Godot template
+
+Open `templates/godot` in Godot 4.3+ and press F5. Headless check:
+
+```powershell
+godot --headless --path . --script res://scripts/check.gd
+```
+
+Expected: JSON with `"ok": true`, exit code 0.
+
+### 4. Blender template
+
+```powershell
+$blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+& $blender -b --factory-startup --python .\templates\blender\build_scene.py -- --out "$env:TEMP\scene.blend" --target-height 1.8
+& $blender -b "$env:TEMP\scene.blend" --factory-startup --python .\templates\blender\measure.py
+```
+
+Expected: an `@@JSON@@` line with `"height_m": 1.8` and `"bottom_z": 0.0`.
+
+---
+
+## Agent documentation
+
+- [AGENTS.md](AGENTS.md) — skill contracts, preconditions, verification protocol,
+  failure taxonomy, change procedure.
+- [AGENTS.ru.md](AGENTS.ru.md) — the same in Russian.
+
+The documentation is deliberately dry: definitions, inputs and outputs, numbers, failure
+conditions. It does not paraphrase the skills; it defines when a skill is mandatory, what
+counts as evidence, and what to do when a tool is missing.
+
+---
+
+## License and provenance
+
+MIT — see [LICENSE](LICENSE). Parts are adapted from open MIT-licensed agent skill sets;
+sources are listed in [NOTICE.md](NOTICE.md). Blender and Godot trademarks belong to their
+owners; this repository is not affiliated with them.
