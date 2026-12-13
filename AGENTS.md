@@ -223,7 +223,7 @@ mapping tables, where shortening increases the risk of error (`godot-4-api-pitfa
 
 ## 5. Environment preconditions
 
-The skills target Windows with PowerShell 5.1 or 7. Verify before the first change.
+The skills target Windows (PowerShell 5.1/7) and macOS (bash/zsh). Linux is compatible with the same commands as macOS when Blender/Godot are installed. Verify before the first change. Numbers in this document were measured on Windows; on macOS/Linux the commands are the same but application paths differ.
 
 | Component | Requirement | Check |
 |---|---|---|
@@ -231,7 +231,7 @@ The skills target Windows with PowerShell 5.1 or 7. Verify before the first chan
 | Godot | 4.3+, console build for automation | `& $godot --version` |
 | Python | 3.10+ for scripts outside Blender | `python --version` |
 | Node.js | only for `mesh_ops.mjs` and `package.json` in optimization | `node --version` |
-| PowerShell | 5.1+; UTF-8 without BOM only for ASCII text | `$PSVersionTable.PSVersion` |
+| Shell | PowerShell 5.1+ (Windows) or bash/zsh (macOS/Linux) | `$PSVersionTable.PSVersion` / `echo $SHELL` |
 
 Launch rules that must not be broken:
 
@@ -417,8 +417,7 @@ means paraphrase instead of a reference, a growing file count means duplicated a
 
 1. **Versions.** Verified on Blender 5.2 and Godot 4.7.2. Blender 4.x and Godot 3.x are
    unsupported: some operators and properties differ, some are absent.
-2. **Platform.** Commands are written for PowerShell on Windows. The same scripts work on
-   Linux and macOS, but paths, separators and engine launches differ.
+2. **Platform.** Commands are provided for Windows (PowerShell) and macOS (bash/zsh); Linux follows the macOS variant. Python/GDScript scripts are cross-platform, but Blender/Godot and temp paths depend on the OS. Measurements in this repository were taken on Windows.
 3. **Content.** The repository contains no models, textures or sound and is not an art
    guide. Checks evaluate conformance to what is declared, not taste.
 4. **Engines beyond Godot.** The `references/` material for Unity, Unreal and Roblox

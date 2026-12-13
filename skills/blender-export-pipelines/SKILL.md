@@ -28,10 +28,19 @@ metadata:
 В [export_asset.py](scripts/export_asset.py) явно задавай выбор и выходной файл. Экспортёр по умолчанию откажется заменять существующий результат; `--overwrite` используй только когда замена намеренная. В `--batch` имя каждого файла строится из имени корневого объекта, а `--out` задаёт каталог через свою родительскую папку. Все пути проверяются до экспорта, GLB сначала пишутся во временный каталог рядом с целевым, затем публикуются без перезаписи. Для пакета создавай отдельный каталог задания. Пример для копии и коллекции в PowerShell:
 
 ```powershell
+# Windows (PowerShell)
 $blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"  # сверь с --which
 $copy = "C:\work\asset-copy.blend"
 $out = "C:\work\export"
 & $blender -b --factory-startup --disable-autoexec --python-exit-code 1 "$copy" -P "$PWD/scripts/export_asset.py" -- --preset godot --collection Export --out "$out"
+```
+
+```bash
+# macOS / Linux
+blender="/Applications/Blender.app/Contents/MacOS/Blender"   # или путь вашей установки
+copy="/tmp/asset-copy.blend"
+out="/tmp/export"
+"$blender" -b --factory-startup --disable-autoexec --python-exit-code 1 "$copy" -P "$PWD/scripts/export_asset.py" -- --preset godot --collection Export --out "$out"
 ```
 
 Пакетный запуск с явной заменой существующих файлов — только если это действительно нужно:

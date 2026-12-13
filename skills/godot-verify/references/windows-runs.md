@@ -1,6 +1,6 @@
-# Запуск и проверка Godot на Windows
+# Запуск и проверка Godot на Windows и macOS
 
-Команды ниже рассчитаны на PowerShell. Подставь точные пути к проекту, консольному Godot и сцене. Для чистого импорта и тестов сохранения используй отдельную копию проекта. Новый каталог проекта сам по себе не изолирует `user://`. Для копии настрой отдельный `application/config/custom_user_dir_name` и включи `application/config/use_custom_user_dir`. Проверь фактический путь через `OS.get_user_data_dir()`.
+Команды ниже даны для PowerShell (Windows). На macOS используй те же аргументы Godot с bash/zsh и путём `/Applications/Godot.app/Contents/MacOS/Godot` (или своим). Подставь точные пути к проекту, консольному Godot и сцене. Для чистого импорта и тестов сохранения используй отдельную копию проекта. Новый каталог проекта сам по себе не изолирует `user://`. Для копии настрой отдельный `application/config/custom_user_dir_name` и включи `application/config/use_custom_user_dir`. Проверь фактический путь через `OS.get_user_data_dir()`.
 
 ```powershell
 $engine = 'C:/tools/Godot_console.exe'

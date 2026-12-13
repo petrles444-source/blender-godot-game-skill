@@ -1,7 +1,7 @@
 # Blender + Godot Game Skill · EN / RU
 
 **9 agent skills and 2 adaptive templates for a Blender → Godot game pipeline.**
-Verified on Blender 5.2 and Godot 4.7.2 (2026-12-13).
+Verified on Blender 5.2 and Godot 4.7.2 on Windows (2026-12-13). macOS/Linux commands are included but were not run on macOS.
 
 [Русская версия →](README.md) · [Agent docs (EN) →](AGENTS.md) · [Документация (RU) →](AGENTS.ru.md)
 
@@ -59,24 +59,42 @@ Templates:
 
 ## Quick start
 
+Commands are given for Windows (PowerShell) and macOS (bash/zsh). Linux is the same as macOS with your local Blender/Godot paths.
+
 ### 1. Skills in OpenCode
 
 ```powershell
+# Windows (PowerShell)
 git clone https://github.com/petrles444-source/blender-godot-game-skill.git
 cd blender-godot-game-skill
 Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.config\opencode\skills\"
 ```
 
+```bash
+# macOS / Linux
+git clone https://github.com/petrles444-source/blender-godot-game-skill.git
+cd blender-godot-game-skill
+mkdir -p ~/.config/opencode/skills
+cp -R skills/* ~/.config/opencode/skills/
+```
+
 Restart OpenCode and check that the skills are visible:
 
-```powershell
+```bash
 opencode api skill.list
 ```
 
 ### 2. Skills in Codex
 
 ```powershell
+# Windows (PowerShell)
 Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.codex\skills\"
+```
+
+```bash
+# macOS / Linux
+mkdir -p ~/.codex/skills
+cp -R skills/* ~/.codex/skills/
 ```
 
 ### 3. Godot template
@@ -84,7 +102,15 @@ Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.codex\skills\"
 Open `templates/godot` in Godot 4.3+ and press F5. Headless check:
 
 ```powershell
-godot --headless --path . --script res://scripts/check.gd
+# Windows (PowerShell)
+$godot = "C:\path\to\Godot_v4.x-stable_win64_console.exe"
+& $godot --headless --path .\templates\godot --script res://scripts/check.gd
+```
+
+```bash
+# macOS
+godot="/Applications/Godot.app/Contents/MacOS/Godot"
+"$godot" --headless --path ./templates/godot --script res://scripts/check.gd
 ```
 
 Expected: JSON with `"ok": true`, exit code 0.
@@ -92,9 +118,17 @@ Expected: JSON with `"ok": true`, exit code 0.
 ### 4. Blender template
 
 ```powershell
+# Windows (PowerShell)
 $blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 & $blender -b --factory-startup --python .\templates\blender\build_scene.py -- --out "$env:TEMP\scene.blend" --target-height 1.8
 & $blender -b "$env:TEMP\scene.blend" --factory-startup --python .\templates\blender\measure.py
+```
+
+```bash
+# macOS
+blender="/Applications/Blender.app/Contents/MacOS/Blender"
+"$blender" -b --factory-startup --python ./templates/blender/build_scene.py -- --out /tmp/scene.blend --target-height 1.8
+"$blender" -b /tmp/scene.blend --factory-startup --python ./templates/blender/measure.py
 ```
 
 Expected: an `@@JSON@@` line with `"height_m": 1.8` and `"bottom_z": 0.0`.

@@ -1,7 +1,7 @@
 # Blender + Godot Game Skill · RU / EN
 
 **9 агентских скиллов и 2 адаптивных шаблона для игрового пайплайна Blender → Godot.**
-Проверено на Blender 5.2 и Godot 4.7.2 (13.12.2026).
+Проверено на Blender 5.2 и Godot 4.7.2 в Windows (13.12.2026). Команды для macOS/Linux добавлены, но на macOS не прогонялись.
 
 [English version →](README.en.md) · [Документация для агентов →](AGENTS.ru.md) · [Agent docs (EN) →](AGENTS.md)
 
@@ -58,24 +58,42 @@
 
 ## Быстрый старт
 
+Команды даны для Windows (PowerShell) и macOS (bash/zsh). Linux — как macOS, с путём к Blender/Godot вашей установки.
+
 ### 1. Скиллы в OpenCode
 
 ```powershell
+# Windows (PowerShell)
 git clone https://github.com/petrles444-source/blender-godot-game-skill.git
 cd blender-godot-game-skill
 Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.config\opencode\skills\"
 ```
 
+```bash
+# macOS / Linux
+git clone https://github.com/petrles444-source/blender-godot-game-skill.git
+cd blender-godot-game-skill
+mkdir -p ~/.config/opencode/skills
+cp -R skills/* ~/.config/opencode/skills/
+```
+
 Перезапусти OpenCode и проверь, что скиллы видны:
 
-```powershell
+```bash
 opencode api skill.list
 ```
 
 ### 2. Скиллы в Codex
 
 ```powershell
+# Windows (PowerShell)
 Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.codex\skills\"
+```
+
+```bash
+# macOS / Linux
+mkdir -p ~/.codex/skills
+cp -R skills/* ~/.codex/skills/
 ```
 
 ### 3. Шаблон Godot
@@ -83,7 +101,15 @@ Copy-Item -Recurse .\skills\* "$env:USERPROFILE\.codex\skills\"
 Открой папку `templates/godot` в Godot 4.3+ и нажми F5. Проверка без окна:
 
 ```powershell
-godot --headless --path . --script res://scripts/check.gd
+# Windows (PowerShell)
+$godot = "C:\path\to\Godot_v4.x-stable_win64_console.exe"
+& $godot --headless --path .\templates\godot --script res://scripts/check.gd
+```
+
+```bash
+# macOS
+godot="/Applications/Godot.app/Contents/MacOS/Godot"
+"$godot" --headless --path ./templates/godot --script res://scripts/check.gd
 ```
 
 Ожидаемый результат: JSON с `"ok": true`, код возврата 0.
@@ -91,9 +117,17 @@ godot --headless --path . --script res://scripts/check.gd
 ### 4. Шаблон Blender
 
 ```powershell
+# Windows (PowerShell)
 $blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 & $blender -b --factory-startup --python .\templates\blender\build_scene.py -- --out "$env:TEMP\scene.blend" --target-height 1.8
 & $blender -b "$env:TEMP\scene.blend" --factory-startup --python .\templates\blender\measure.py
+```
+
+```bash
+# macOS
+blender="/Applications/Blender.app/Contents/MacOS/Blender"
+"$blender" -b --factory-startup --python ./templates/blender/build_scene.py -- --out /tmp/scene.blend --target-height 1.8
+"$blender" -b /tmp/scene.blend --factory-startup --python ./templates/blender/measure.py
 ```
 
 Ожидаемый результат: строка `@@JSON@@` с `"height_m": 1.8` и `"bottom_z": 0.0`.

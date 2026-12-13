@@ -2,9 +2,12 @@
 
 Все команды из папки character-motion-lab. Системный Python запускает изолированный Blender. Проверка не сохраняет изменения в рабочий проект.
 
+На macOS/Linux используй bash: `job="/tmp/rig-$(date +%s)"`, `python3 ...`, пути вида `/tmp/...`; при необходимости `export BLENDER_EXE=/Applications/Blender.app/Contents/MacOS/Blender`.
+
 ## Веса и поза
 
 ```powershell
+# Windows (PowerShell)
 $job = Join-Path $env:TEMP ("rig-" + [guid]::NewGuid())
 $actor = "$HOME/Desktop/animation-lab-check/Showcase/Guard/motion.glb"
 python scripts/check_pose.py --asset "$actor" --frame 45 --out "$job/snapshot"

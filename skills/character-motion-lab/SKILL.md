@@ -22,14 +22,26 @@ description: Анимация персонажей Blender и Godot. Жесты,
 
 ## Запуск
 
-Команды выполняй из каталога этого скилла через системный Python. Укажи реальные пути в переменных PowerShell. Каждый запуск сборки пишет новую папку. Для другого окружения задай `BLENDER_EXE` и `GODOT_BIN` в переменных среды. Проверенные версии и происхождение методов — в [журнале](references/evidence.md).
+Команды выполняй из каталога этого скилла через системный Python. Каждый запуск сборки пишет новую папку. Для другого окружения задай `BLENDER_EXE` и `GODOT_BIN`. Проверенные версии и происхождение методов — в [журнале](references/evidence.md).
 
 ```powershell
+# Windows (PowerShell)
 $model = "C:\work\character.glb"      # цель переноса
 $clip = "C:\work\mixamo-idle.fbx"     # источник движения
 $job = Join-Path $env:TEMP ("motion-" + [guid]::NewGuid())
 python scripts/run.py --inspect --target "$model" --source "$clip" --out "$job/rig"
 Get-Content "$job/rig/motion.json" -Encoding UTF8
+```
+
+```bash
+# macOS / Linux
+export BLENDER_EXE="/Applications/Blender.app/Contents/MacOS/Blender"
+export GODOT_BIN="/Applications/Godot.app/Contents/MacOS/Godot"
+model="/tmp/character.glb"      # цель переноса
+clip="/tmp/mixamo-idle.fbx"     # источник движения
+job="/tmp/motion-$(date +%s)"
+python3 scripts/run.py --inspect --target "$model" --source "$clip" --out "$job/rig"
+cat "$job/rig/motion.json"
 ```
 
 По `source_range` выбери интервал. Проверь `meshes`, `roles`, `missing`, `unmapped`. Убедись, что выбран нужный клип. Примеры независимы, числа относятся к проверенным моделям.

@@ -16,15 +16,24 @@ metadata:
 
 ## Безопасный запуск
 
-Для воспроизводимой пробы открой копию отдельным процессом. В каталоге скилла из PowerShell доступны команды
+Для воспроизводимой пробы открой копию отдельным процессом. Команды выполняй из каталога скилла.
 
 ```powershell
-$blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"  # сверь с выводом --which
+# Windows (PowerShell)
+$blender = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"  # сверь с --which
 $copy = "C:\work\asset-copy.blend"   # копия исходника, не оригинал
-$script = "scripts\env_report.py"
 python scripts/run_in_blender.py --which
 python scripts/run_in_blender.py --blend "$copy" scripts/env_report.py
 python scripts/run_in_blender.py --blend "$copy" scripts/rig_bounds.py -- --rig Armature --frames 1 24 48
+```
+
+```bash
+# macOS / Linux
+export BLENDER_EXE="/Applications/Blender.app/Contents/MacOS/Blender"   # или путь вашей установки
+copy="/tmp/asset-copy.blend"   # копия исходника, не оригинал
+python3 scripts/run_in_blender.py --which
+python3 scripts/run_in_blender.py --blend "$copy" scripts/env_report.py
+python3 scripts/run_in_blender.py --blend "$copy" scripts/rig_bounds.py -- --rig Armature --frames 1 24 48
 ```
 
 [Обёртка](scripts/run_in_blender.py) использует чистые настройки, отключает автозапуск встроенных скриптов и выставляет код ошибки Python до загрузки файла. Пользовательские аддоны проверяй отдельно в доверенном окружении через `--user-prefs`. Для скриптов обёртки нужен ответ с префиксом `@@JSON@@`. Для обычного сценария без протокола используй `& $blender -b --factory-startup --disable-autoexec --python-exit-code 1 "$copy" -P "$script"`. Смотри лог, дату и содержимое нового результата. Пустой процесс с кодом 0 иногда оставляет вчерашний файл.

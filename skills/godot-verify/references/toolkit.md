@@ -1,6 +1,11 @@
 # Godot. Инструменты сборки и проверки сцены
 
-Запуск из каталога godot-verify. Скрипты находятся рядом со скиллом. Для PowerShell подставить путь к консольному движку в $engine, проект в $project. Проверено на Godot 4.7.2; подставь свой путь к консольному исполняемому файлу (`Godot_v4.x-stable_win64_console.exe`), `$project` — каталог, где лежит `project.godot`.
+Запуск из каталога godot-verify. Скрипты находятся рядом со скиллом. Подставь путь к консольному движку и проект.
+
+- Windows (PowerShell): `$engine = "C:\path\to\Godot_v4.x-stable_win64_console.exe"`; `$project = "C:\path\to\project"`
+- macOS (bash/zsh): `engine="/Applications/Godot.app/Contents/MacOS/Godot"`; `project="/path/to/project"`
+
+Проверено на Godot 4.7.2 (Windows). На macOS используй тот же headless-бинарник Godot.app; команды `--headless --path ... --script ...` одинаковые, меняются только путь и синтаксис оболочки.
 
 ## Найти зависимости и крупные файлы
 
