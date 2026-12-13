@@ -295,9 +295,16 @@ def bake(args, target, meshes, dst, source, src, cfg):
                     raise ValueError(f"{key} frame {frame} residual {residual}")
         observed = REQUIRED | set(cfg.get("gestures", {})) | {pin["marker"] for pin in cfg.get("pins", []) if "marker" in pin}
         coords = {k: arr(actual[k].translation) for k in sorted(observed)}
-        bends = {k: round(angle(actual[j].translation-actual[i].translation,
-                                actual[l].translation-actual[j].translation), 4)
-                 for k, (i, j, l) in CHAINS.items()}
+        bends = {
+            key: round(
+                angle(
+                    actual[joint].translation - actual[start].translation,
+                    actual[end].translation - actual[joint].translation,
+                ),
+                4,
+            )
+            for key, (start, joint, end) in CHAINS.items()
+        }
         quats = {k: arr(actual[k].to_quaternion()) for k in sorted(observed)}
         samples.append({"wxyz": quats, "frame": frame, "seconds": (frame-first)/fps, "xyz": coords,
                         "bend_deg": bends, "pins": errors})

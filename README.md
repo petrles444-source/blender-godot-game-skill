@@ -3,6 +3,8 @@
 **9 агентских скиллов и 2 адаптивных шаблона для игрового пайплайна Blender → Godot.**
 Проверено на Blender 5.2 и Godot 4.7.2 в Windows (13.12.2026). Для macOS/Linux ниже — инструкции по настройке путей и запуску; это не готовая проверенная Mac-версия и на macOS не прогонялось.
 
+[![Skills CI](https://github.com/petrles444-source/blender-godot-game-skill/actions/workflows/skills-ci.yml/badge.svg)](https://github.com/petrles444-source/blender-godot-game-skill/actions/workflows/skills-ci.yml)
+
 [English version →](README.en.md) · [Документация для агентов →](AGENTS.ru.md) · [Agent docs (EN) →](AGENTS.md)
 
 Разработано:
@@ -131,6 +133,31 @@ blender="/Applications/Blender.app/Contents/MacOS/Blender"
 ```
 
 Ожидаемый результат: строка `@@JSON@@` с `"height_m": 1.8` и `"bottom_z": 0.0`.
+
+---
+
+## Проверки и готовый архив
+
+GitHub Actions запускает быстрый аудит структуры, YAML-заголовков скиллов и workflow,
+локальных ссылок, JSON и синтаксиса Python. Затем он собирает оба шаблона на зафиксированных
+Blender 5.2.3 и Godot 4.7.2, проверяет синтаксис всех GDScript-файлов и выполняет
+короткую проверку IK Blender → Godot. При успехе
+workflow прикладывает ZIP скиллов и шаблонов к запуску проверки на 30 дней. Публикация
+релизов и запись в репозиторий не выполняются.
+
+Те же проверки можно запустить локально:
+
+```powershell
+python -m pip install -r requirements-ci.txt
+python .\tools\validate_repo.py
+ruff check --output-format=concise --no-fix --select E4,E7,E9,F,A001,A002 skills templates tools
+python .\tools\engine_smoke.py --blender $blender --godot $godot --work-dir "$env:TEMP\skill-smoke"
+python .\tools\build_bundle.py --out "$env:TEMP\blender-godot-game-skill.zip"
+```
+
+`build_bundle.py` формирует детерминированный ZIP: одинаковое содержимое исходников даёт
+одинаковый SHA-256. В архив входят инструкции, скиллы и шаблоны; кэши редакторов и
+временные результаты исключены.
 
 ---
 

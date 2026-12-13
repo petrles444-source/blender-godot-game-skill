@@ -3,6 +3,8 @@
 **9 agent skills and 2 adaptive templates for a Blender → Godot game pipeline.**
 Verified on Blender 5.2 and Godot 4.7.2 on Windows (2026-12-13). macOS/Linux notes below are setup instructions (paths and launch), not a ready verified Mac build; not run on macOS.
 
+[![Skills CI](https://github.com/petrles444-source/blender-godot-game-skill/actions/workflows/skills-ci.yml/badge.svg)](https://github.com/petrles444-source/blender-godot-game-skill/actions/workflows/skills-ci.yml)
+
 [Русская версия →](README.md) · [Agent docs (EN) →](AGENTS.md) · [Документация (RU) →](AGENTS.ru.md)
 
 Developed by:
@@ -132,6 +134,30 @@ blender="/Applications/Blender.app/Contents/MacOS/Blender"
 ```
 
 Expected: an `@@JSON@@` line with `"height_m": 1.8` and `"bottom_z": 0.0`.
+
+---
+
+## Checks and distributable bundle
+
+GitHub Actions checks skill metadata and workflow YAML, local Markdown links, JSON data,
+and Python syntax. It then builds both templates with pinned Blender 5.2.3 and Godot 4.7.2,
+checks every GDScript file, and runs the short Blender → Godot IK check. On success, the
+workflow attaches a ZIP of the skills and templates to the run for 30 days. It does not
+publish releases or write to the repository.
+
+Run the same checks locally:
+
+```powershell
+python -m pip install -r requirements-ci.txt
+python .\tools\validate_repo.py
+ruff check --output-format=concise --no-fix --select E4,E7,E9,F,A001,A002 skills templates tools
+python .\tools\engine_smoke.py --blender $blender --godot $godot --work-dir "$env:TEMP\skill-smoke"
+python .\tools\build_bundle.py --out "$env:TEMP\blender-godot-game-skill.zip"
+```
+
+`build_bundle.py` creates a deterministic ZIP: identical source contents produce the same
+SHA-256. The archive contains agent docs, skills, and templates; editor caches and
+temporary outputs are excluded.
 
 ---
 

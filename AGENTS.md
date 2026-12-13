@@ -422,8 +422,10 @@ means paraphrase instead of a reference, a growing file count means duplicated a
    guide. Checks evaluate conformance to what is declared, not taste.
 4. **Engines beyond Godot.** The `references/` material for Unity, Unreal and Roblox
    describes transfer but is not verified in this repository: there is no check for it.
-5. **Publishing automation.** Stores, CI and build uploads are out of scope. Templates
-   stop at a local check.
+5. **Product publishing.** Uploading the game to stores and releasing game builds are
+   out of scope. This repository uses CI only to validate skills and templates; a
+   successful run attaches a reproducible ZIP as a temporary workflow artifact. CI does
+   not write to branches, create releases, or publish the game.
 6. **Threshold accuracy.** Thresholds (for example 0.02–0.05 m for the sole) are working
    values from practice, not physical constants. They depend on scene scale and style.
 7. **Not verified on a clean machine.** All numbers come from the authors' machine. A
@@ -452,3 +454,44 @@ the matching branch, the Godot 4.7.2 class reference (`--doctool` dump), the Ken
 catalogue (CC0) for the validation scene. The full list is in [NOTICE.md](NOTICE.md).
 Blender and Godot trademarks belong to their owners; this repository is not affiliated
 with them.
+
+---
+
+## 13. Repository validation and bundle
+
+Local static audit:
+
+```powershell
+python -m pip install -r requirements-ci.txt
+python tools\validate_repo.py
+ruff check --output-format=concise --no-fix --select E4,E7,E9,F,A001,A002 skills templates tools
+```
+
+`validate_repo.py` parses skill YAML frontmatter, checks for `SKILL.md` and `LICENSE`,
+folder/name agreement, non-empty `name` and `description`, relative Markdown links, JSON,
+Python syntax via `ast`, and required GitHub workflow triggers/permissions/jobs. It checks
+structure, not instruction quality.
+
+Engine smoke:
+
+```powershell
+python tools\engine_smoke.py --blender $blender --godot $godot --work-dir "$env:TEMP\skill-smoke"
+python skills\character-motion-lab\scripts\run.py --self-test --threads 2 --timeout 120
+```
+
+Smoke builds a temporary Blender scene, checks its 1.8 m height and `bottom_z=0`, imports
+the Godot project, parses all `.gd` files with `--check-only`, and runs its HUD check. The
+IK self-test checks deterministic geometry on test rigs. These checks prove execution
+and numeric invariants (E2), not visual
+acceptance of a production character, scene, or animation (E3).
+
+`tools/build_bundle.py --out <path.zip>` packages only agent documentation, `skills/`, and
+`templates/`. File order, metadata, and archive timestamps are fixed; the uncompressed ZIP
+produces a reproducible hash for identical source files. Caches, temporary files, and links
+outside the repository are excluded or rejected.
+
+Workflow `.github/workflows/skills-ci.yml` runs for pushes to `main`, pull requests, and
+manual dispatch. It uses `contents: read`, downloads pinned Blender 5.2.3/Godot 4.7.2, and
+stores the ZIP as an artifact for 30 days. It does not commit, create releases, or publish
+the game. Until the workflow runs on GitHub, local checks do not prove a successful remote
+run.
